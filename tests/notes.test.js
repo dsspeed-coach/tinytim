@@ -54,6 +54,19 @@ test("anyKey accepts the tune from any starting note", () => {
   assert.notEqual(last([69, 69, 71, 73], true), 4);
   assert.notEqual(last([61, 61, 63, 64], false), 4);
 });
+test("undo takes back wrong notes and restores the run", () => {
+  const m = createMatcher(parseTune("A A B C"), true);
+  [69, 69, 71].forEach((n) => m.play(n));
+  assert.equal(m.play(66), 1);
+  assert.equal(m.play(61), 1);
+  assert.equal(m.undo(), 1);
+  assert.equal(m.undo(), 3);
+  assert.equal(m.last(), 71);
+  assert.equal(m.play(72), 4);
+  m.reset();
+  assert.equal(m.undo(), 0);
+  assert.equal(m.last(), undefined);
+});
 test("bad tunes are rejected", () => {
   assert.throws(() => parseTune("C D E"), /at least 4/);
   assert.throws(() => parseTune("C D H E"), /"H"/);

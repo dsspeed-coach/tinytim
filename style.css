@@ -8,10 +8,11 @@ h1 { font-weight: normal; font-size: clamp(1.8rem, 7vw, 2.8rem); margin: 0 0 1.5
 #dots i { width: 1.2rem; height: 1.2rem; border: 2px solid #e2b857; border-radius: 50%; }
 #dots i.on { background: #e2b857; }
 .connect { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
-.connect button, #again { font: inherit; padding: .6rem 1.2rem; border: 0; border-radius: .4rem;
+.connect button, #again, #undo { font: inherit; padding: .6rem 1.2rem; border: 0; border-radius: .4rem;
   background: #e2b857; color: #12291f; cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#undo { margin-top: 1rem; }
 #keys { display: flex; height: 9rem; margin-top: 1.5rem; }
 #keys button { padding: 0; cursor: pointer; border: 1px solid #12291f; border-radius: 0 0 .3rem .3rem; }
 .white { flex: 1; background: #f6efe0; }

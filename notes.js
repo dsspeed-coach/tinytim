@@ -30,16 +30,17 @@
     const fits = (notes) => notes.every((note, i) => anyKey
       ? (note - notes[0] - pitch(tune[i]) + pitch(tune[0])) % 12 === 0
       : matches(tune[i], note));
-    let recent = [];
+    let played = [];
+    const progress = () => {
+      let n = Math.min(played.length, tune.length);
+      while (n > 0 && !fits(played.slice(-n))) n--;
+      return n;
+    };
     return {
-      play(midi) {
-        recent = [...recent, midi].slice(-tune.length);
-        let n = recent.length;
-        while (n > 0 && !fits(recent.slice(-n))) n--;
-        recent = n ? recent.slice(-n) : [];
-        return n;
-      },
-      reset() { recent = []; },
+      play(midi) { played.push(midi); return progress(); },
+      undo() { played.pop(); return progress(); },
+      last: () => played.at(-1),
+      reset() { played = []; },
     };
   }
 

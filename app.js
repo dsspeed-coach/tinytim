@@ -19,11 +19,13 @@ function showProgress(n) {
   [...$("dots").children].forEach((dot, i) => dot.classList.toggle("on", i < n));
   $("dots").setAttribute("aria-label", `${n} of ${tune.length} notes correct`);
   progress = n;
+  const last = matcher.last();
+  $("last").textContent = last === undefined ? "–" : noteName(last);
+  $("undo").disabled = last === undefined;
 }
 
 function play(midi) {
   if (solved) return;
-  $("last").textContent = noteName(midi);
   const n = matcher.play(midi);
   if (n <= progress) {
     $("dots").animate(
@@ -40,11 +42,21 @@ function play(midi) {
   }
 }
 
+function undo() {
+  if (!solved && matcher.last() !== undefined) showProgress(matcher.undo());
+}
+$("undo").onclick = undo;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Backspace") {
+    e.preventDefault();
+    undo();
+  }
+});
+
 $("again").onclick = () => {
   solved = false;
   matcher.reset();
   showProgress(0);
-  $("last").textContent = "–";
   $("reveal").hidden = true;
   $("play").hidden = false;
 };
