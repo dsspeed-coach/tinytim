@@ -1,10 +1,10 @@
 # Tiny Tim
 
-A web page that reveals a message when the right tune is played on a keyboard.
+A musical Christmas scavenger hunt stop: a web page that reveals a message when the right tune is played on a keyboard.
 
 ## Change the tune or message
 
-Edit `config.js`. The tune needs 4 or more notes. The page shows the name of each
+Edit `config.js`. With `anyKey` on, the tune counts from any starting note. The tune needs 4 or more notes. The page shows the name of each
 note you play, which helps when working out a tune.
 
 The tune and message are visible to anyone who looks at the page's source code,

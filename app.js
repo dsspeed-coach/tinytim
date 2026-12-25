@@ -6,7 +6,8 @@ let tune, matcher, progress = 0, solved = false, audio, micOn = false;
 
 try {
   tune = parseTune(TINYTIM_CONFIG.notes);
-  matcher = createMatcher(tune);
+  matcher = createMatcher(tune, TINYTIM_CONFIG.anyKey);
+  $("prompt").textContent = TINYTIM_CONFIG.prompt;
   $("dots").append(...tune.map(() => document.createElement("i")));
   drawKeys();
 } catch (err) {

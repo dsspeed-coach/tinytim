@@ -18,7 +18,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .black { width: 7%; height: 60%; margin: 0 -3.5%; z-index: 1; background: #1b1b1b; }
 #keys .white:active { background: #e2b857; }
 #keys .black:active { background: #7a6230; }
-#message { font-size: clamp(2.2rem, 10vw, 4.5rem); line-height: 1.15; margin: 0 0 2rem;
+#message { font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1.25; margin: 0 0 2rem;
   white-space: pre-line; overflow-wrap: anywhere; animation: appear 1.2s ease-out; }
 @keyframes appear { from { opacity: 0; transform: scale(.9); } }
 @media (prefers-reduced-motion: reduce) { #message { animation: none; } }

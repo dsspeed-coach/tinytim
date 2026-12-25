@@ -42,6 +42,18 @@ test("octave numbers, sharps and flats", () => {
   assert.deepEqual(run("C4 F# Bb D", [72, 60, 66, 70, 62]), [0, 1, 2, 3, 4]);
   assert.equal(noteName(60), "C4");
 });
+test("anyKey accepts the tune from any starting note", () => {
+  const last = (notes, anyKey) => {
+    const m = createMatcher(parseTune("A A B C"), anyKey);
+    return notes.map((n) => m.play(n)).at(-1);
+  };
+  assert.equal(last([69, 69, 71, 72], true), 4);
+  assert.equal(last([57, 57, 59, 60], true), 4);
+  assert.equal(last([61, 61, 63, 64], true), 4);
+  assert.equal(last([60, 69, 69, 71, 72], true), 4);
+  assert.notEqual(last([69, 69, 71, 73], true), 4);
+  assert.notEqual(last([61, 61, 63, 64], false), 4);
+});
 test("bad tunes are rejected", () => {
   assert.throws(() => parseTune("C D E"), /at least 4/);
   assert.throws(() => parseTune("C D H E"), /"H"/);

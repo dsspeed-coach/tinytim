@@ -24,13 +24,18 @@
 
   // Tracks how much of the tune the most recent notes complete. A wrong note
   // breaks the run, but may itself count as the start of a new attempt.
-  function createMatcher(tune) {
+  // With anyKey, only the steps between notes matter, not the starting note.
+  function createMatcher(tune, anyKey = false) {
+    const pitch = (want) => want.midi ?? want.pitchClass;
+    const fits = (notes) => notes.every((note, i) => anyKey
+      ? (note - notes[0] - pitch(tune[i]) + pitch(tune[0])) % 12 === 0
+      : matches(tune[i], note));
     let recent = [];
     return {
       play(midi) {
         recent = [...recent, midi].slice(-tune.length);
         let n = recent.length;
-        while (n > 0 && !recent.slice(-n).every((note, i) => matches(tune[i], note))) n--;
+        while (n > 0 && !fits(recent.slice(-n))) n--;
         recent = n ? recent.slice(-n) : [];
         return n;
       },
