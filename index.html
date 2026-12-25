@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Tim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="play">
+      <h1>Play the secret tune</h1>
+      <div id="dots" role="img"></div>
+      <p>Last note: <strong id="last">–</strong></p>
+      <div class="connect">
+        <button id="midi">Connect keyboard</button>
+        <button id="mic">Use microphone</button>
+      </div>
+      <p id="status" role="status">Connect your keyboard, or try the keys below.</p>
+      <div id="keys"></div>
+    </section>
+    <section id="reveal" hidden>
+      <p id="message" role="alert"></p>
+      <button id="again">Play again</button>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
